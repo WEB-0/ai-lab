@@ -1,0 +1,692 @@
+.linear .lab-heading {
+  margin-bottom: 21px;
+}
+.fit-strip,
+.fit-buttons,
+.fit-pickers,
+.fit-pickers > span,
+.fit-numbers,
+.fit-status,
+.rule-title,
+.fit-rule .small-action {
+  display: flex;
+  align-items: center;
+}
+.fit-strip {
+  padding: 16px 22px;
+  gap: 26px;
+  margin-bottom: 18px;
+  scroll-margin-top: 10px;
+}
+.fit-buttons {
+  gap: 8px;
+}
+.fit-buttons .fit-toggle {
+  width: 124px;
+}
+.fit-buttons .fit-back {
+  padding: 0;
+  width: 39px;
+}
+.fit-pickers {
+  gap: 17px;
+}
+.fit-pickers > span {
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  color: #46576f;
+  font-weight: 560;
+}
+.fit-pickers select {
+  height: 40px;
+  font-variant-numeric: tabular-nums;
+  padding-right: 29px;
+}
+.fit-numbers {
+  margin-left: auto;
+  border-left: 1px solid var(--border);
+  padding-left: 26px;
+  gap: 16px;
+  flex: 1;
+  justify-content: space-between;
+}
+.fit-numbers dt {
+  font-size: 0.86rem;
+  font-weight: 530;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.fit-numbers dd {
+  font-size: 1.29rem;
+  line-height: 1.32;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+}
+.fit-numbers div {
+  min-width: 66px;
+}
+.fit-numbers div:last-child {
+  min-width: 122px;
+}
+.fit-numbers dd small {
+  font-size: 0.84rem;
+  font-weight: 540;
+}
+.fit-pair,
+.rule-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.fit-pair .panel-head {
+  padding: 20px 22px 0;
+  min-height: 48px;
+}
+.fit-3d {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.fit-status {
+  font-size: 0.89rem;
+  gap: 7px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.fit-status:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #98a7bb;
+  border-radius: 50%;
+}
+.fit-status.moving {
+  color: var(--blue);
+}
+.fit-status.done {
+  color: var(--green);
+}
+.fit-status.moving:before,
+.fit-status.done:before {
+  background: currentColor;
+}
+.fit-pair .reg-plot {
+  margin: 10px 18px 15px;
+}
+.fit-pair .plot-foot {
+  padding: 10px 19px;
+  font-size: 0.87rem;
+  min-height: 45px;
+}
+.fit-pair .reg-legend {
+  margin: 12px 0 15px;
+}
+.fit-3d .surface-stage {
+  min-height: 292px;
+  margin: 9px 14px 0;
+  flex: 1;
+}
+.fit-3d .reg-focus {
+  margin: 0 18px 15px;
+}
+.fit-3d .reg-focus div {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.fit-3d .reg-focus svg {
+  width: 17px;
+  height: 17px;
+}
+.fit-pair .reg-focus {
+  font-size: 0.95rem;
+  min-height: 45px;
+  padding: 10px 6px;
+}
+.fit-pair .reg-focus div {
+  word-spacing: 0;
+}
+.fit-now,
+.fit-goal {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.fit-goal {
+  background: #0b9375;
+}
+.fit-path {
+  width: 23px;
+  height: 3px;
+  background: #d76612;
+}
+.plot-equation {
+  fill: #1b52cd;
+  font:
+    italic 20px 'Times New Roman',
+    serif;
+  stroke: white;
+  stroke-width: 5;
+  paint-order: stroke;
+}
+.fit-details,
+.fit-rule {
+  margin-top: 20px;
+}
+.fit-mse,
+.fit-rule {
+  padding: 24px 26px;
+}
+.fit-mse {
+  display: flex;
+}
+.fit-mse .reg-mse {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fit-mse .reg-numeric {
+  font-size: 1.4rem;
+}
+.fit-mse .reg-readout {
+  line-height: 1.65;
+  font-size: 1rem;
+}
+.fit-details .settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.fit-details .settings > h2,
+.fit-details .settings > .line-equation {
+  grid-column: 1/-1;
+}
+.fit-details .line-equation {
+  justify-content: center;
+  gap: 58px;
+}
+.fit-details .dynamic-equation:before {
+  left: -28px;
+}
+.fit-details .nudge input {
+  width: 62px;
+}
+.fit-details .nudge button {
+  width: 31px;
+}
+.fit-details .reg-ends {
+  gap: 5px;
+}
+.fit-details .reg-ends span:nth-child(2) {
+  text-align: center;
+}
+.fit-rule p {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.fit-rule .between {
+  flex-wrap: wrap;
+}
+.fit-rule .small-action {
+  gap: 4px;
+}
+.fit-rule .small-action svg {
+  height: 16px;
+  width: 16px;
+}
+.rule-title {
+  margin-top: 17px;
+  gap: 22px;
+  font-size: 0.98rem;
+  color: #3f526e;
+}
+.rule-title b {
+  color: var(--blue);
+}
+.rule-pair {
+  margin-top: 12px;
+}
+.rule-pair > div {
+  background: #f6f8fc;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.rule-partial,
+.rule-math {
+  margin-top: 9px;
+  font:
+    1.2rem 'Times New Roman',
+    serif;
+  color: #304767;
+  line-height: 1.5;
+}
+.rule-math sub {
+  font:
+    normal 0.79rem Pretendard,
+    sans-serif;
+}
+.rule-partial b {
+  color: #ac500f;
+}
+.rule-math strong {
+  color: var(--blue);
+}
+.fit-rule .rule-outcome {
+  color: #344663;
+  margin: 16px 0 6px;
+}
+.fit-rule small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 1150px) {
+  .fit-strip {
+    gap: 16px;
+    padding: 15px;
+  }
+  .fit-numbers {
+    gap: 10px;
+    padding-left: 16px;
+  }
+  .fit-numbers div {
+    min-width: 55px;
+  }
+  .fit-numbers dd {
+    font-size: 1.15rem;
+  }
+  .fit-pickers,
+  .fit-pickers > span {
+    gap: 8px;
+  }
+  .fit-buttons .fit-toggle {
+    width: 110px;
+  }
+  .fit-buttons .btn {
+    padding-inline: 9px;
+  }
+  .fit-pair,
+  .rule-pair {
+    gap: 15px;
+  }
+  .fit-details .settings {
+    gap: 0 15px;
+    padding-inline: 18px;
+  }
+  .fit-details .reg-control .between {
+    gap: 4px;
+  }
+  .fit-details .reg-control label {
+    font-size: 0.94rem;
+  }
+  .fit-pair .plot-foot {
+    font-size: 0.82rem;
+    padding: 9px 14px;
+  }
+}
+@media (max-width: 982px) {
+  .fit-strip {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 13px 10px;
+    padding: 13px 18px;
+  }
+  .fit-numbers {
+    grid-column: 1/-1;
+    width: 100%;
+    border: none;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+  }
+  .fit-numbers div:last-child {
+    min-width: 94px;
+  }
+  .fit-pickers {
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .fit-pair .reg-focus {
+    font-size: 0.86rem;
+  }
+  .fit-pair .reg-legend {
+    gap: 10px 15px;
+    font-size: 0.83rem;
+  }
+  .fit-pair .panel-head {
+    padding: 16px 15px 0;
+    min-height: 44px;
+  }
+  .fit-pair .panel-head h2 {
+    font-size: 1.04rem;
+  }
+  .fit-pair .reg-plot {
+    margin-inline: 10px;
+  }
+  .fit-pair .plot-foot {
+    min-height: 60px;
+  }
+  .fit-details .settings {
+    display: flex;
+    gap: 0;
+  }
+  .fit-details .reg-control {
+    margin-top: 13px;
+  }
+  .fit-mse,
+  .fit-rule {
+    padding: 19px;
+  }
+  .fit-mse .reg-numeric {
+    font-size: 1.15rem;
+  }
+  .fit-3d .surface-stage {
+    min-height: 242px;
+    margin-inline: 5px;
+  }
+}
+@media (max-width: 840px) {
+  .fit-pair .reg-plot .residual-label {
+    font-size: 11.5px;
+  }
+  .fit-pair .reg-plot .grid text {
+    font-size: 12px;
+  }
+  .fit-pair .reg-plot .grid .axis-title {
+    font-size: 13px;
+  }
+  .fit-pair .reg-focus {
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+  .fit-pair .reg-focus b {
+    padding-right: 5px;
+  }
+  .fit-pair .reg-focus div {
+    word-spacing: 0;
+  }
+  .fit-pair .panel-head {
+    gap: 3px;
+  }
+  .fit-pair .switch {
+    font-size: 0.81rem;
+    gap: 6px;
+  }
+  .fit-pair .plot-equation {
+    font-size: 16px;
+  }
+  .fit-pair .reg-legend {
+    gap: 8px 11px;
+  }
+}
+@media (max-width: 730px) {
+  .fit-pair,
+  .rule-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .fit-strip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .fit-buttons,
+  .fit-pickers {
+    justify-content: center;
+    gap: 10px;
+  }
+  .fit-pickers {
+    gap: 20px;
+  }
+  .fit-pickers select {
+    height: 32px;
+  }
+  .fit-buttons .btn {
+    flex: 1;
+  }
+  .fit-buttons .fit-back {
+    flex: 0 0 36px;
+  }
+  .fit-numbers {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .fit-numbers dt {
+    font-size: 0.76rem;
+  }
+  .fit-numbers div {
+    min-width: 50px;
+  }
+  .fit-numbers div:last-child {
+    min-width: 80px;
+  }
+  .fit-numbers dd {
+    font-size: 0.97rem;
+  }
+  .fit-numbers dd small {
+    font-size: 0.75rem;
+  }
+  .fit-pair .plot-foot {
+    display: none;
+  }
+  .fit-pair .panel-head {
+    padding: 10px 14px 0;
+    min-height: 35px;
+  }
+  .fit-pair .reg-plot {
+    margin: 2px 10px 9px;
+  }
+  .fit-pair .reg-legend {
+    margin: 6px 0 8px;
+  }
+  .fit-pair .reg-focus {
+    min-height: 32px;
+    padding: 6px 4px;
+  }
+  .fit-3d .surface-stage {
+    margin: 0 6px;
+    min-height: 226px;
+  }
+  .fit-3d .reg-focus {
+    margin: 0 10px 10px;
+  }
+  .fit-3d .orbit-controls button {
+    padding: 6px;
+    min-width: 29px;
+    min-height: 29px;
+  }
+  .fit-details .line-equation {
+    gap: 30px;
+  }
+  .fit-details .dynamic-equation:before {
+    left: -15px;
+  }
+  .fit-mse .reg-readout {
+    font-size: 0.93rem;
+  }
+  .fit-mse .reg-mse {
+    gap: 17px;
+  }
+  .fit-pair .reg-ends {
+    font-size: 0.8rem;
+  }
+  .fit-rule .between {
+    gap: 6px;
+  }
+  .fit-rule .rule-pair > div {
+    padding: 13px;
+  }
+  .rule-math,
+  .rule-partial {
+    font-size: 1.06rem;
+  }
+  .fit-pair .reg-legend {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 370px) {
+  .fit-numbers dd small {
+    display: none;
+  }
+  .fit-numbers div:last-child {
+    min-width: 70px;
+  }
+  .fit-pickers {
+    gap: 10px;
+  }
+  .fit-pickers > span {
+    gap: 4px;
+    font-size: 0.83rem;
+  }
+  .fit-pickers select {
+    font-size: 0.83rem;
+  }
+  .fit-pair .reg-focus {
+    font-size: 0.75rem;
+  }
+  .fit-pair .reg-focus b {
+    padding-right: 4px;
+  }
+  .fit-pair .line-equation {
+    font-size: 1rem;
+    gap: 20px;
+  }
+  .fit-pair .dynamic-equation {
+    font-size: 1.14rem;
+  }
+  .fit-pair .dynamic-equation:before {
+    left: -10px;
+  }
+  .fit-buttons .btn {
+    padding-inline: 6px;
+  }
+}
+.fit-3d .orbit-controls {
+  top: -47px;
+  right: 5px;
+}
+.fit-3d .reg-focus .fit-status {
+  white-space: nowrap;
+}
+.fit-3d .reg-focus b {
+  border-right: 0;
+  padding-right: 0;
+}
+.fit-3d .reg-focus div {
+  gap: 9px;
+  padding-left: 12px;
+  border-left: 1px solid #cdd7e6;
+  line-height: 1.15;
+}
+.fit-3d .reg-focus {
+  gap: 12px;
+}
+.fit-rule .rule-pair div {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 982px) {
+  .fit-3d .orbit-controls {
+    top: -46px;
+    right: 9px;
+  }
+  .fit-3d .reg-focus {
+    margin-inline: 10px;
+    gap: 7px;
+  }
+  .fit-3d .reg-focus div {
+    gap: 5px;
+    padding-left: 7px;
+  }
+  .fit-3d .reg-focus .fit-status {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 730px) {
+  .fit-3d .orbit-controls {
+    top: -29px;
+    right: 4px;
+  }
+  .fit-pair .plot-equation {
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .fit-3d .reg-focus div {
+    gap: 4px;
+  }
+  .fit-3d .reg-focus .fit-status {
+    font-size: 0.75rem;
+  }
+  .fit-pair .plot-equation {
+    font-size: 13px;
+  }
+}
+.fit-strip {
+  position: relative;
+  padding-bottom: 24px;
+}
+.fit-strip .fit-seek[type='range'] {
+  position: absolute;
+  bottom: 9px;
+  left: 22px;
+  width: calc(100% - 44px);
+  margin: 0;
+  height: 4px;
+  cursor: ew-resize;
+}
+.fit-strip .fit-seek::-webkit-slider-thumb {
+  border-width: 3px;
+  width: 13px;
+  height: 13px;
+}
+.fit-strip .fit-seek::-moz-range-thumb {
+  border-width: 3px;
+  width: 7px;
+  height: 7px;
+}
+.fit-strip .fit-seek:hover::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+}
+.fit-strip .fit-seek:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 982px) {
+  .fit-strip .fit-seek[type='range'] {
+    left: 15px;
+    width: calc(100% - 30px);
+  }
+}
+/* Keep the line, camera and playback controls together on short displays. */
+@media (max-width: 730px) and (max-height: 880px) {
+  .fit-3d .surface-stage {
+    min-height: clamp(173px, calc(100svh - 630px), 221px);
+  }
+  .fit-strip {
+    scroll-margin-top: 3px;
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .fit-numbers {
+    padding-top: 5px;
+  }
+  .fit-pair .reg-legend {
+    margin-top: 4px;
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 730px) and (max-height: 775px) {
+  .fit-pair .main-plot .reg-focus {
+    display: none;
+  }
+  .fit-pair .reg-plot {
+    margin-bottom: 5px;
+  }
+}

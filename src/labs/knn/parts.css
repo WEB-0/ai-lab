@@ -1,0 +1,63 @@
+.coord > span {
+  font-size: 0.98rem;
+  font-weight: 590;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-width: 0;
+}
+.coord {
+  min-width: 0;
+}
+.coord small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 470;
+}
+.coord > div {
+  display: flex;
+  border: 1px solid #d6dfec;
+  margin-top: 9px;
+  border-radius: 8px;
+  align-items: center;
+  height: 42px;
+}
+.coord button {
+  height: 100%;
+  flex: 1;
+  min-width: 28px;
+  color: #526278;
+  border-radius: 7px;
+}
+.coord button:hover {
+  color: var(--blue);
+  background: var(--pale);
+}
+.coord button svg {
+  width: 16px;
+}
+.coord input {
+  padding: 0;
+  min-width: 0;
+  width: 48%;
+  text-align: center;
+  background: none;
+  border: 0;
+  font-weight: 550;
+}
+.edit-section {
+  padding: 20px 0;
+  margin: 18px 0;
+  display: grid;
+  gap: 16px;
+  border-block: 1px solid var(--line);
+}
+.edit-section small {
+  color: var(--orange);
+}
+.edit-row {
+  display: flex;
+  gap: 10px;
+}
