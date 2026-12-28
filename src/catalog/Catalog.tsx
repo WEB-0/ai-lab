@@ -55,7 +55,25 @@ const icons = [
 const mapping = new Map(
   units.flatMap((u, i) => u.topics.flatMap((t) => t.ids.map((id) => [id, { i, t }] as const))),
 )
-const norm = (s: string) => s.toLowerCase().replace(/[\s·().\-]/g, '')
+const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[\s·()._\-]/g, '')
+const index = new Map(
+  algorithms.map((a) => [
+    a.id,
+    [a.name, a.category, a.group, mapping.get(a.id)?.t.title, a.definition, a.example]
+      .map((text) => norm(text || ''))
+      .join(' '),
+  ]),
+)
+
+// Both entry points accept the number printed in class materials or a phrase from an example.
+export function experimentFilter(search: string) {
+  const input = search.normalize('NFKC').trim()
+  const number = /^#?\s*(\d+)$/.exec(input)
+  if (number) return (id: number) => id === Number(number[1])
+  const query = norm(input)
+  return (id: number) => !query || !!index.get(id)?.includes(query)
+}
+
 const options = (all: string, strings: string[]) =>
   Object.fromEntries([['', all], ...Array.from(new Set(strings)).map((s) => [s, s])])
 const categories = options(
@@ -158,19 +176,12 @@ export function Catalog({ params, id }: { params: string; id: number }) {
     '모든 주제',
     subset.map((a) => a.group),
   )
-  const q = norm(search)
+  const matches = experimentFilter(search)
   const rows = subset.filter(
     (a) =>
       (!group || group === a.group) &&
       (!ready || findLab(a.id)?.mode === '직접 계산') &&
-      (!q ||
-        (/^#?\d+$/.test(q)
-          ? a.id === Number(q.replace('#', ''))
-          : norm(
-              [a.name, a.category, a.group, mapping.get(a.id)?.t.title, a.definition, a.example].join(
-                ' ',
-              ),
-            ).includes(q))),
+      matches(a.id),
   )
   return (
     <section className="browse">

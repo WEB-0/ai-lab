@@ -416,6 +416,15 @@ try {
     await p.locator('.row.item .ready').filter({ hasText: '직접 계산' }).count(),
   )
   await p.getByRole('checkbox').uncheck()
+  for (const query of ['  ＃０１９ ', '학교까지 걸리는 시간'.normalize('NFD')]) {
+    await p.getByLabel('알고리즘 검색').fill(query)
+    const title = await p.locator('.row.item .row-title strong').innerText()
+    assert.match(title, query.includes('＃') ? /KNN/i : /Dijkstra/)
+    await btn('시뮬레이터').click()
+    await p.getByLabel('실험 검색').fill(query)
+    assert.deepEqual(await p.locator('.chooser a h3').allTextContents(), [title])
+    await btn('닫기').click()
+  }
   await p.getByLabel('알고리즘 검색').fill('019')
   assert.equal(await p.locator('.row.item').count(), 1)
   await p.locator('.row.item').first().click()
