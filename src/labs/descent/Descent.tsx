@@ -9,6 +9,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  SkipBack,
   SkipForward,
   SlidersHorizontal,
 } from 'lucide-react'
@@ -357,6 +358,18 @@ export default function Descent({ params, onChange }: LabProps) {
               {running ? '일시 정지' : done ? '다시 실행' : '자동 실행'}
             </button>
             <button
+              className="btn rewind"
+              aria-label="이전 단계"
+              title="이전 단계로 돌아가서 현재 학습률로 다시 시도"
+              disabled={!n}
+              onClick={() => {
+                run(false)
+                update((prev) => ({ ...prev, rates: prev.rates.slice(0, -1) }))
+              }}
+            >
+              <SkipBack />
+            </button>
+            <button
               className="btn"
               disabled={!!done}
               onClick={() => {
@@ -571,7 +584,7 @@ export default function Descent({ params, onChange }: LabProps) {
             어떤 값에서 한 번에 바닥에 도달할까요? 이 경계값은 여기서 사용한 함수에만 해당합니다.
           </p>
           <p>
-            학습률은 다음 단계부터 적용됩니다. 시작 위치를 바꾸면 새 실험이 시작됩니다. 세로축은 손실,
+            학습률은 다음 단계부터 적용됩니다. 이전 단계로 돌아가도 선택한 학습률은 유지됩니다. 시작 위치를 바꾸면 새 실험이 시작됩니다. 세로축은 손실,
             단계별 손실 그래프의 가로축은 반복 횟수입니다. 화면은 반올림한 값을 표시하지만 계산에는 원래
             값을 사용합니다.
           </p>

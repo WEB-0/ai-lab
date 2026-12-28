@@ -77,13 +77,14 @@
 }
 .play-buttons {
   display: grid;
-  grid-template-columns: 1.22fr 1fr;
+  grid-template-columns: 1.22fr 44px 1fr;
   gap: 10px;
   margin: 22px 0 24px;
 }
 .play-buttons .btn {
   height: 44px;
   font-size: 1rem;
+  padding-inline: 6px;
 }
 .status-block {
   border-top: 1px solid var(--line);
