@@ -3,7 +3,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, CircleHelp, X } from 'lucide-react'
 import { labs, labUrl } from './labs/registry'
 import { Dialog } from './ui/Common'
-import { Catalog, Topics } from './catalog/Catalog'
+import { Catalog, Topics, experimentFilter } from './catalog/Catalog'
 import algorithms from './catalog/algorithms.json'
 import './style.css'
 import notices from '../THIRD_PARTY.txt?raw'
@@ -82,6 +82,7 @@ function App() {
     }
     return lastVisit.current[id] || labUrl(id)
   }
+  const matches = experimentFilter(query)
   const Lab = lab?.component
   return (
     <>
@@ -151,7 +152,7 @@ function App() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="175개 실험에서 이름 또는 번호 검색"
+              placeholder="이름, 번호, 예시로 실험 검색"
               aria-label="실험 검색"
             />
           </label>
@@ -159,14 +160,7 @@ function App() {
             {labs.flatMap((l) =>
               l.ids.map((id) => {
                 const alg = algorithms.find((a) => a.id === id)!
-                const norm = (v: string) => v.toLowerCase().replace(/[.·_()\s-]/g, '')
-                if (
-                  query &&
-                  (/^\d+$/.test(query)
-                    ? +query !== id
-                    : !norm(alg.name + alg.category + alg.group).includes(norm(query)))
-                )
-                  return null
+                if (!matches(id)) return null
                 return (
                   <a key={id} onClick={() => show(null)} href={destination(id)}>
                     <div>
